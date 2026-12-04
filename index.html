@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKDOG | Artisan Fine Dining</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ==================== ANIMATED CULINARY TABLETOP STAGE ==================== -->
+    <div class="tabletop-stage" id="tabletopStage" aria-hidden="true">
+      <!-- Base Vertical Dark Wood Planks -->
+      <div class="wood-plank-backdrop"></div>
+
+      <!-- Center Round Wooden Serving Board (Slides in first like the video) -->
+      <div class="plate-layer plate-center-board" data-depth="0.02">
+        <div class="wooden-board-disc"></div>
+      </div>
+
+      <!-- Top-Left: Gourmet Skillet / Paella Dish -->
+      <div class="plate-layer plate-top-left" data-depth="0.045">
+        <img
+          src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=650&q=85"
+          alt=""
+        />
+      </div>
+
+      <!-- Top-Right: Wood-Fired Artisan Pizza Pan -->
+      <div class="plate-layer plate-top-right" data-depth="0.05">
+        <img
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=650&q=85"
+          alt=""
+        />
+      </div>
+
+      <!-- Mid-Left: Creamy Dip Bowl -->
+      <div class="plate-layer plate-mid-left" data-depth="0.035">
+        <img
+          src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=400&q=85"
+          alt=""
+        />
+      </div>
+
+      <!-- Bottom-Left: Roasted Chickpeas & Spices Bowl -->
+      <div class="plate-layer plate-bottom-left" data-depth="0.06">
+        <img
+          src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=500&q=85"
+          alt=""
+        />
+      </div>
+
+      <!-- Bottom-Right: Fresh Herb Pasta Plate -->
+      <div class="plate-layer plate-bottom-right" data-depth="0.055">
+        <img
+          src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=650&q=85"
+          alt=""
+        />
+      </div>
+
+      <!-- Bottom-Center: Vintage Fork & Knife Cutlery -->
+      <div class="plate-layer plate-cutlery" data-depth="0.025">
+        <svg viewBox="0 0 360 90" class="cutlery-svg">
+          <!-- Fork -->
+          <g fill="#c9b89e" opacity="0.92">
+            <rect x="30" y="24" width="135" height="6" rx="3" />
+            <path
+              d="M165,20 L215,15 L215,18 L175,22 L175,25 L215,25 L215,28 L175,28 L175,31 L215,34 L215,37 L165,33 Z"
+            />
+          </g>
+          <!-- Knife -->
+          <g fill="#d8c7ad" opacity="0.92">
+            <rect x="20" y="54" width="120" height="8" rx="4" />
+            <path d="M140,52 L255,52 C268,52 275,58 275,63 L140,63 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Warm Vignette & Readability Scrim -->
+      <div class="tabletop-vignette"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="site-header">
+      <div class="nav-container">
+        <a href="#home" class="brand-logo nav-link" data-page="home">
+          <span class="brand-icon">✦</span>
+          <div class="brand-text">
+            <span class="brand-title">HAKDOG</span>
+            <span class="brand-sub">CULINARY HOUSE</span>
+          </div>
+        </a>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+          <a href="#home" class="nav-link active" data-page="home">Home</a>
+          <a href="#about" class="nav-link" data-page="about">About</a>
+          <a href="#menu" class="nav-link" data-page="menu">Menu</a>
+          <a href="#gallery" class="nav-link" data-page="gallery">Gallery</a>
+          <a href="#reservations" class="nav-link" data-page="reservations"
+            >Reservations</a
+          >
+          <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+          <a
+            href="#admin"
+            class="nav-link nav-admin-pill"
+            data-page="admin"
+            id="navAdminBtn"
+            >Admin Login</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Single-Page App Content -->
+    <main class="app-wrapper">
+      <!-- ==================== 1. HOME VIEW ==================== -->
+      <section id="page-home" class="page-view active">
+        <div class="hero-card glass-panel">
+          <span class="eyebrow">WOOD-FIRED GASTRONOMY & FINE WINE</span>
+          <h1>Extraordinary Dining</h1>
+          <p class="hero-desc">
+            Experience flavors crafted with passion, plated with elegance, and
+            served with excellence over our live white-oak hearth.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-gold nav-trigger" data-target="reservations">
+              Reservation ↗
+            </button>
+            <button class="btn-outline nav-trigger" data-target="menu">
+              Menu ↗
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>4.9 ★</strong>
+              <span>Guest Rating</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Wood-Fired Hearth</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>180+</strong>
+              <span>Cellar Vintages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Highlights -->
+        <div class="section-block">
+          <div class="section-header">
+            <span class="eyebrow">CHEF'S SIGNATURES</span>
+            <h2>Tonight's Featured Creations</h2>
+          </div>
+          <div class="cards-grid-3" id="featuredDishesGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ABOUT VIEW ==================== -->
+      <section id="page-about" class="page-view">
+        <div class="glass-panel content-panel">
+          <div class="split-grid">
+            <div class="split-text">
+              <span class="eyebrow">OUR PHILOSOPHY</span>
+              <h2>Crafted Over Embers, Served With Warmth</h2>
+              <p>
+                Founded in 2018 by Executive Chef Christian Isla, Aurelia & Oak
+                celebrates the primal elegance of live-fire cooking. Every
+                evening begins at dawn as white oak and applewood logs are
+                seasoned for our custom brick hearth.
+              </p>
+              <p>
+                We partner directly with small-batch regional ranchers, coastal
+                day-boat fishermen, and organic heirloom farms to ensure every
+                plate reflects the peak of the season.
+              </p>
+              <div class="chef-signature-box">
+                <div>
+                  <strong>Chef Julian Vance</strong>
+                  <span>Founder & Culinary Director</span>
+                </div>
+                <button
+                  class="btn-outline nav-trigger"
+                  data-target="reservations"
+                >
+                  Book Experience
+                </button>
+              </div>
+            </div>
+            <div class="split-image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+                alt="Chef plating gourmet dish"
+                class="rounded-frame"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. MENU VIEW ==================== -->
+      <section id="page-menu" class="page-view">
+        <div class="glass-panel content-panel">
+          <div class="section-header center">
+            <span class="eyebrow">SEASONAL OFFERINGS</span>
+            <h2>Curated Dinner Menu</h2>
+            <p class="subtext">
+              Filter by course to explore our wood-fired specialties and
+              house-made delicacies.
+            </p>
+          </div>
+
+          <div class="filter-bar" id="menuFilterBar">
+            <button class="filter-btn active" data-category="all">
+              All Courses
+            </button>
+            <button class="filter-btn" data-category="Starters">
+              Starters
+            </button>
+            <button class="filter-btn" data-category="Mains">
+              Wood-Fired Mains
+            </button>
+            <button class="filter-btn" data-category="Desserts">
+              Desserts
+            </button>
+            <button class="filter-btn" data-category="Drinks">
+              Craft Cocktails & Wine
+            </button>
+          </div>
+
+          <div class="menu-grid" id="menuItemsContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. GALLERY VIEW ==================== -->
+      <section id="page-gallery" class="page-view">
+        <div class="glass-panel content-panel">
+          <div class="section-header center">
+            <span class="eyebrow">VISUAL TASTING</span>
+            <h2>Inside Aurelia & Oak</h2>
+            <p class="subtext">
+              Click any photograph to inspect our dining room, hearth, and
+              signature plates.
+            </p>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid">
+            <div
+              class="gallery-item"
+              data-caption="Dry-Aged Ribeye with Smoked Bone Marrow Jus"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                alt="Steak dish"
+              />
+              <div class="gallery-overlay"><span>Dry-Aged Ribeye</span></div>
+            </div>
+            <div
+              class="gallery-item"
+              data-caption="Candlelit Main Dining Hall & Oak Tables"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+                alt="Restaurant interior"
+              />
+              <div class="gallery-overlay">
+                <span>The Main Dining Room</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-caption="Pan-Seared Hokkaido Scallops & Saffron Velouté"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80"
+                alt="Scallops dish"
+              />
+              <div class="gallery-overlay"><span>Hokkaido Scallops</span></div>
+            </div>
+            <div
+              class="gallery-item"
+              data-caption="Sommelier's Reserve Cellar & Smoked Old Fashioned"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80"
+                alt="Cocktail bar"
+              />
+              <div class="gallery-overlay">
+                <span>Artisan Cocktail Bar</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-caption="Charred Octopus with Black Garlic Aioli"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+                alt="Gourmet appetizer"
+              />
+              <div class="gallery-overlay">
+                <span>Hearth-Charred Octopus</span>
+              </div>
+            </div>
+            <div
+              class="gallery-item"
+              data-caption="Dark Valrhona Chocolate Tart & Gold Leaf"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+                alt="Dessert tart"
+              />
+              <div class="gallery-overlay">
+                <span>Valrhona Chocolate Tart</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. RESERVATIONS VIEW ==================== -->
+      <section id="page-reservations" class="page-view">
+        <div class="glass-panel content-panel narrow-panel">
+          <div class="section-header center">
+            <span class="eyebrow">BOOK YOUR EVENING</span>
+            <h2>Table Reservations</h2>
+            <p class="subtext">
+              Instant confirmation for parties up to 10 guests. Bookings sync
+              directly to our host desk.
+            </p>
+          </div>
+
+          <form id="reservationForm" class="styled-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resName">Full Name *</label>
+                <input
+                  type="text"
+                  id="resName"
+                  placeholder="e.g., Elena Rostova"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="resEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="resEmail"
+                  placeholder="elena@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resPhone">Phone Number *</label>
+                <input
+                  type="tel"
+                  id="resPhone"
+                  maxlength="11"
+                  placeholder="09123456789"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="resGuests">Number of Guests *</label>
+                <select id="resGuests" required>
+                  <option value="2 Guests">2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests" selected>4 Guests</option>
+                  <option value="6 Guests">6 Guests</option>
+                  <option value="8 Guests">8 Guests (Private Booth)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resDate">Preferred Date *</label>
+                <input type="date" id="resDate" required />
+              </div>
+              <div class="form-group">
+                <label for="resTime">Seating Time *</label>
+                <select id="resTime" required>
+                  <option value="5:30 PM">5:30 PM — Sunset Seating</option>
+                  <option value="6:30 PM">6:30 PM — Prime Evening</option>
+                  <option value="7:30 PM" selected>
+                    7:30 PM — Prime Evening
+                  </option>
+                  <option value="8:30 PM">8:30 PM — Late Hearth</option>
+                  <option value="9:30 PM">9:30 PM — Supper Club</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resNotes">Special Requests / Dietary Notes</label>
+              <textarea
+                id="resNotes"
+                rows="3"
+                placeholder="Anniversary celebration, window table preference, allergies..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold full-width">
+              Confirm Table Reservation
+            </button>
+          </form>
+
+          <div
+            id="reservationSuccessBanner"
+            class="alert-banner success hidden"
+          >
+            <strong>✦ Reservation Confirmed!</strong> Your table has been logged
+            in our host system.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. CONTACT VIEW ==================== -->
+      <section id="page-contact" class="page-view">
+        <div class="glass-panel content-panel">
+          <div class="split-grid">
+            <div>
+              <span class="eyebrow">VISIT US</span>
+              <h2>Location & Hours</h2>
+              <div class="contact-details-list">
+                <div class="contact-item">
+                  <strong>Address</strong>
+                  <p>742 Heritage Oak Boulevard, Culinary District, NY 10014</p>
+                </div>
+                <div class="contact-item">
+                  <strong>Dinner Hours</strong>
+                  <p>
+                    Tue – Thu: 5:00 PM – 10:30 PM<br />Fri – Sun: 5:00 PM –
+                    11:30 PM<br />Closed Mondays
+                  </p>
+                </div>
+                <div class="contact-item">
+                  <strong>Direct Concierge</strong>
+                  <p> 09350995910 • concierge@aureliaandoak.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow">PRIVATE DINING & INQUIRIES</span>
+              <h3>Send Us a Message</h3>
+              <form id="contactForm" class="styled-form">
+                <div class="form-group">
+                  <label for="contactName">Your Name</label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Full Name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="you@domain.com"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="contactMsg">Message</label>
+                  <textarea
+                    id="contactMsg"
+                    rows="4"
+                    placeholder="Private event inquiry, chef's table request..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-gold full-width">
+                  Send Message
+                </button>
+              </form>
+              <div
+                id="contactSuccessBanner"
+                class="alert-banner success hidden"
+              >
+                <strong>✦ Message Received!</strong> Our hospitality director
+                will reply within 2 hours.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. ADMIN LOGIN & MANAGEMENT DASHBOARD ==================== -->
+      <section id="page-admin" class="page-view">
+        <div id="adminLoginCard" class="glass-panel content-panel login-box">
+          <div class="section-header center">
+            <span class="eyebrow">STAFF PORTAL</span>
+            <h2>Sign in to your account</h2>
+            <p class="subtext">
+              Manage live guest reservations and update the seasonal menu.
+            </p>
+          </div>
+
+          <div class="demo-credentials-box">
+            <span>Demo Credentials:</span>
+            <code>admin@restaurant.com</code> / <code>admin123</code>
+          </div>
+
+          <form id="adminLoginForm" class="styled-form">
+            <div class="form-group">
+              <label for="adminEmail">Email Address</label>
+              <input
+                type="email"
+                id="adminEmail"
+                value="admin@restaurant.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                value="admin123"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-gold full-width">Sign In</button>
+            <p id="loginErrorMsg" class="error-text hidden">
+              Invalid credentials. Use admin@restaurant.com / admin123
+            </p>
+          </form>
+        </div>
+
+        <div id="adminDashboardPanel" class="glass-panel content-panel hidden">
+          <div class="dashboard-topbar">
+            <div>
+              <span class="eyebrow">ADMIN PANEL</span>
+              <h2>Restaurant Management Dashboard</h2>
+            </div>
+            <button id="adminLogoutBtn" class="btn-outline btn-sm">
+              Sign Out
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Reservations</span>
+              <strong class="kpi-value" id="kpiTotalRes">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Confirmed Tables</span>
+              <strong class="kpi-value text-green" id="kpiConfirmedRes"
+                >0</strong
+              >
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Pending Approval</span>
+              <strong class="kpi-value text-gold" id="kpiPendingRes">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Active Menu Dishes</span>
+              <strong class="kpi-value" id="kpiMenuCount">0</strong>
+            </div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="tab-bookings">
+              Manage Reservations
+            </button>
+            <button class="admin-tab-btn" data-tab="tab-menu-mgr">
+              Update Menu
+            </button>
+          </div>
+
+          <div id="tab-bookings" class="admin-tab-content active">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Date & Time</th>
+                    <th>Party</th>
+                    <th>Table</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminReservationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-menu-mgr" class="admin-tab-content hidden">
+            <form id="addDishForm" class="add-dish-bar">
+              <input
+                type="text"
+                id="newDishName"
+                placeholder="Dish Name (e.g., Truffle Risotto)"
+                required
+              />
+              <select id="newDishCategory">
+                <option value="Starters">Starters</option>
+                <option value="Mains">Mains</option>
+                <option value="Desserts">Desserts</option>
+                <option value="Drinks">Drinks</option>
+              </select>
+              <input
+                type="number"
+                id="newDishPrice"
+                placeholder="Price ($)"
+                min="1"
+                step="0.01"
+                required
+              />
+              <input
+                type="text"
+                id="newDishDesc"
+                placeholder="Short ingredient description..."
+                required
+              />
+              <button type="submit" class="btn-gold">+ Add Dish</button>
+            </form>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Dish Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMenuBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- Reservation Confirmation Receipt -->
+    <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="receipt-card glass-panel">
+        <button class="modal-close" id="closeReceiptBtn" type="button" aria-label="Close receipt">&times;</button>
+        <div id="printableReceipt">
+          <div class="receipt-heading">
+            <span class="eyebrow">HAKDOG CULINARY HOUSE</span>
+            <h2 id="receiptTitle">Reservation Confirmed</h2>
+            <p class="receipt-status">Your table reservation has been successfully recorded.</p>
+          </div>
+          <div class="receipt-confirmation">
+            <strong>✓ CONFIRMED</strong>
+            <span>Reservation No. <b id="receiptBookingId"></b></span>
+          </div>
+          <div class="receipt-details">
+            <h3>Customer Information</h3>
+            <div class="receipt-row"><span>Full Name</span><strong id="receiptName"></strong></div>
+            <div class="receipt-row"><span>Email Address</span><strong id="receiptEmail"></strong></div>
+            <div class="receipt-row"><span>Phone Number</span><strong id="receiptPhone"></strong></div>
+            <h3>Booking Details</h3>
+            <div class="receipt-row"><span>Reservation Date</span><strong id="receiptDate"></strong></div>
+            <div class="receipt-row"><span>Seating Time</span><strong id="receiptTime"></strong></div>
+            <div class="receipt-row"><span>Number of Guests</span><strong id="receiptGuests"></strong></div>
+            <div class="receipt-row"><span>Assigned Table</span><strong id="receiptTable"></strong></div>
+            <div class="receipt-row"><span>Special Requests</span><strong id="receiptNotes"></strong></div>
+            <div class="receipt-row"><span>Date Booked</span><strong id="receiptCreated"></strong></div>
+          </div>
+          <p class="receipt-instruction">
+            <strong>Important:</strong> Please take a screenshot of this confirmation receipt and keep it for your records. Present it to our staff when you arrive.
+          </p>
+          <p class="receipt-thanks">Thank you for choosing HAKDOG Culinary House. We look forward to serving you!</p>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" class="btn-gold" id="printReceiptBtn">Print Receipt</button>
+          <button type="button" class="btn-outline" id="doneReceiptBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="galleryModal" class="modal-backdrop hidden">
+      <div class="modal-content glass-panel">
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+        <img id="modalImage" src="" alt="Gallery Preview" />
+        <p id="modalCaption" class="modal-caption"></p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Aurelia & Oak Culinary House. Crafted with wood, fire, and
+        heritage.
+      </p>
+    </footer>
+
+    <!-- jQuery CDN & External Script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
